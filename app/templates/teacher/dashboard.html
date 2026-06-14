@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Teacher Dashboard{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Teacher Dashboard</h1>
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card stat-card">
+      <div class="card-body">
+        <div class="text-muted small">My Classes</div>
+        <div class="display-6">{{ classes|length }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card stat-card">
+      <div class="card-body">
+        <div class="text-muted small">Total Students</div>
+        <div class="display-6">{{ student_count }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card stat-card">
+      <div class="card-body">
+        <div class="text-muted small">Present Today</div>
+        <div class="display-6">{{ present_today }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="h5 mb-0">Your Classes</h2>
+  <a href="{{ url_for('teacher.classes') }}" class="btn btn-outline-primary btn-sm">Manage classes</a>
+</div>
+
+{% if classes %}
+<div class="row g-3">
+  {% for c in classes %}
+  <div class="col-md-6">
+    <div class="card h-100">
+      <div class="card-body">
+        <h3 class="h6">{{ c.name }}</h3>
+        <p class="text-muted small mb-2">{{ c.schedule or 'No schedule set' }}</p>
+        <a href="{{ url_for('teacher.assign_class', class_id=c.id) }}" class="btn btn-outline-primary btn-sm">Assign students</a>
+        <a href="{{ url_for('teacher.mark_attendance', class_id=c.id, date=today.isoformat()) }}" class="btn btn-primary btn-sm">Mark attendance</a>
+        <a href="{{ url_for('teacher.class_materials', class_id=c.id) }}" class="btn btn-outline-secondary btn-sm">Assign work</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info">No classes yet. <a href="{{ url_for('teacher.classes') }}">Create your first class</a>.</div>
+{% endif %}
+{% endblock %}

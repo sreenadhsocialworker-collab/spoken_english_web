@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Attendance{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">View Attendance</h1>
+{% if class_id %}
+{% set download_url = url_for('manager.download_attendance', class_id=class_id, from=from_date, to=to_date) %}
+{% else %}
+{% set download_url = url_for('manager.download_attendance', from=from_date, to=to_date) %}
+{% endif %}
+{% include "partials/attendance_filters.html" %}
+{% include "partials/attendance_table.html" %}
+{% endblock %}

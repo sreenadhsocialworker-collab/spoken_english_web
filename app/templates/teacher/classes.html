@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Classes{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Classes</h1>
+<div class="row g-4">
+  <div class="col-md-5">
+    <div class="card">
+      <div class="card-header">Create class</div>
+      <div class="card-body">
+        <form method="post">
+          <div class="mb-3">
+            <label class="form-label">Class name</label>
+            <input type="text" name="name" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Schedule</label>
+            <input type="text" name="schedule" class="form-control" placeholder="Mon–Fri, 9:00 AM">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea name="description" class="form-control" rows="2"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Create</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-7">
+    {% if classes %}
+    {% for c in classes %}
+    <div class="card mb-3">
+      <div class="card-body">
+        <h2 class="h6 mb-1">{{ c.name }}</h2>
+        <p class="mb-2 text-muted small">{{ c.schedule or 'No schedule' }}</p>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="{{ url_for('teacher.assign_class', class_id=c.id) }}" class="btn btn-sm btn-outline-primary">Assign students</a>
+          <a href="{{ url_for('teacher.mark_attendance', class_id=c.id) }}" class="btn btn-sm btn-primary">Mark attendance</a>
+          <a href="{{ url_for('teacher.view_attendance', class_id=c.id) }}" class="btn btn-sm btn-outline-secondary">View attendance</a>
+          <a href="{{ url_for('teacher.class_materials', class_id=c.id) }}" class="btn btn-sm btn-outline-secondary">Assign work</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+    {% else %}
+    <div class="alert alert-info">No classes yet. Create one using the form.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

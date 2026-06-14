@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Materials{% endblock %}
+{% block content %}
+<a href="{{ url_for('manager.classes') }}" class="small">&larr; Classes</a>
+<h1 class="h3 mt-2 mb-4">Materials — {{ class_room.name }}</h1>
+<div class="row g-4">
+  <div class="col-md-5">
+    <div class="card">
+      <div class="card-header">Upload</div>
+      <div class="card-body">
+        <form method="post" enctype="multipart/form-data">
+          <div class="mb-3"><label class="form-label">Title</label><input name="title" class="form-control" required></div>
+          <div class="mb-3"><label class="form-label">File</label><input type="file" name="file" class="form-control" required></div>
+          <button class="btn btn-primary">Upload</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-7">
+    <ul class="list-group">
+      {% for m in materials %}
+      <li class="list-group-item d-flex justify-content-between">
+        <span><strong>{{ m.title }}</strong><br><small class="text-muted">{{ m.original_filename }}</small></span>
+        <span>
+          <a href="{{ url_for('manager.download_material', material_id=m.id) }}" class="btn btn-sm btn-success">Download</a>
+          <form method="post" action="{{ url_for('manager.delete_material', material_id=m.id) }}" class="d-inline" onsubmit="return confirm('Delete?');">
+            <button class="btn btn-sm btn-outline-danger">Delete</button>
+          </form>
+        </span>
+      </li>
+      {% else %}
+      <li class="list-group-item text-muted">No files yet.</li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+{% endblock %}

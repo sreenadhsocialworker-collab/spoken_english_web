@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}{{ student.name }}{% endblock %}
+{% block content %}
+<a href="{{ url_for('teacher.students') }}" class="text-decoration-none small">&larr; Back to students</a>
+<div class="d-flex justify-content-between align-items-start mt-2 mb-4">
+  <h1 class="h3 mb-0">{{ student.name }}</h1>
+  <form method="post" action="{{ url_for('teacher.delete_student', student_id=student.id) }}"
+        onsubmit="return confirm('Delete {{ student.name }}? All attendance records will be removed.');">
+    <button type="submit" class="btn btn-outline-danger btn-sm">Delete student</button>
+  </form>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-5">
+    <div class="card">
+      <div class="card-header">Contact details</div>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item"><strong>Email:</strong> {{ student.email }}</li>
+        <li class="list-group-item"><strong>Phone:</strong> {{ student.phone or '—' }}</li>
+        <li class="list-group-item"><strong>Parent:</strong> {{ student.parent_name or '—' }}</li>
+        <li class="list-group-item"><strong>Parent phone:</strong> {{ student.parent_phone or '—' }}</li>
+        <li class="list-group-item"><strong>Address:</strong> {{ student.address or '—' }}</li>
+      </ul>
+    </div>
+    <div class="card mt-3">
+      <div class="card-header">Enrolled classes</div>
+      <ul class="list-group list-group-flush">
+        {% for en in enrollments %}
+        <li class="list-group-item">{{ en.class_room.name }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="col-md-7">
+    <div class="card">
+      <div class="card-header">Recent attendance</div>
+      {% if records %}
+      <div class="table-responsive">
+        <table class="table mb-0">
+          <thead><tr><th>Date</th><th>Class</th><th>Status</th><th>Notes</th></tr></thead>
+          <tbody>
+            {% for r in records %}
+            <tr>
+              <td>{{ r.attendance_date }}</td>
+              <td>{{ r.class_room.name }}</td>
+              <td><span class="badge bg-{{ 'success' if r.status == 'present' else 'warning' if r.status == 'late' else 'danger' }}">{{ r.status }}</span></td>
+              <td>{{ r.notes or '—' }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="card-body text-muted">No attendance records yet.</div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Assign Students{% endblock %}
+{% block content %}
+<a href="{{ url_for('teacher.classes') }}" class="small">&larr; Back to classes</a>
+<h1 class="h3 mt-2 mb-1">Assign students to class</h1>
+<p class="text-muted mb-4">{{ class_room.name }}</p>
+
+<div class="row g-4">
+  <div class="col-md-5">
+    <div class="card">
+      <div class="card-header">Add student to this class</div>
+      <div class="card-body">
+        {% if available_students %}
+        <form method="post">
+          <input type="hidden" name="action" value="enroll">
+          <div class="mb-3">
+            <label class="form-label">Select student</label>
+            <select name="student_id" class="form-select" required>
+              {% for s in available_students %}
+              <option value="{{ s.id }}">{{ s.name }} ({{ s.email }})</option>
+              {% endfor %}
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">Assign to class</button>
+        </form>
+        {% else %}
+        <p class="text-muted mb-3">All students are already in this class, or no students exist yet.</p>
+        <a href="{{ url_for('teacher.add_student') }}" class="btn btn-primary">Add new student</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="col-md-7">
+    <div class="card">
+      <div class="card-header">Students in this class</div>
+      <ul class="list-group list-group-flush">
+        {% for en in enrollments %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <span>{{ en.student.name }} <small class="text-muted">{{ en.student.email }}</small></span>
+          <form method="post" class="mb-0">
+            <input type="hidden" name="action" value="unenroll">
+            <input type="hidden" name="student_id" value="{{ en.student_id }}">
+            <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
+          </form>
+        </li>
+        {% else %}
+        <li class="list-group-item text-muted">No students in this class yet. Assign students using the form.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

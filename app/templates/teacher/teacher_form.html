@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Add Teacher{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Add Teacher</h1>
+<div class="card shadow-sm col-md-8">
+  <div class="card-body">
+    <form method="post" class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label">Full name</label>
+        <input type="text" name="name" class="form-control" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Email</label>
+        <input type="email" name="email" class="form-control" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Phone</label>
+        <input type="text" name="phone" class="form-control">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Password</label>
+        <input type="text" name="password" class="form-control" value="teacher123" placeholder="teacher123">
+        <div class="form-text">Default: teacher123 — teacher can change after first login.</div>
+      </div>
+      <div class="col-12">
+        <button type="submit" class="btn btn-primary">Save teacher</button>
+        <a href="{{ url_for('teacher.teachers') }}" class="btn btn-link">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

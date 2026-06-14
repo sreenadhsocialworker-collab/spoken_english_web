@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Assign Work{% endblock %}
+{% block content %}
+<a href="{{ url_for('teacher.classes') }}" class="small">&larr; Back to classes</a>
+<h1 class="h3 mt-2 mb-1">Assign work / materials</h1>
+<p class="text-muted mb-4">{{ class_room.name }} — upload homework, notes, or files for students to download.</p>
+
+<div class="row g-4">
+  <div class="col-md-5">
+    <div class="card">
+      <div class="card-header">Upload work / file</div>
+      <div class="card-body">
+        <form method="post" enctype="multipart/form-data" action="{{ url_for('teacher.class_materials', class_id=class_room.id) }}">
+          <div class="mb-3">
+            <label class="form-label">Title (e.g. Week 1 homework)</label>
+            <input type="text" name="title" class="form-control" required placeholder="Assignment title">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">File</label>
+            <input type="file" name="file" class="form-control" required accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.png,.jpg,.jpeg,.zip">
+            <div class="form-text">PDF, Word, PPT, Excel, images, ZIP (max 16 MB)</div>
+          </div>
+          <button type="submit" class="btn btn-primary">Upload for students</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-7">
+    <div class="card">
+      <div class="card-header">Uploaded work</div>
+      <ul class="list-group list-group-flush">
+        {% for m in materials %}
+        <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <div>
+            <strong>{{ m.title }}</strong>
+            <div class="small text-muted">{{ m.original_filename }} · {{ m.created_at.strftime('%d %b %Y') if m.created_at else '' }}</div>
+          </div>
+          <div>
+            <a href="{{ url_for('teacher.download_material', material_id=m.id) }}" class="btn btn-sm btn-success">Download</a>
+            <form method="post" action="{{ url_for('teacher.delete_material', material_id=m.id) }}" class="d-inline"
+                  onsubmit="return confirm('Delete this file?');">
+              <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+            </form>
+          </div>
+        </li>
+        {% else %}
+        <li class="list-group-item text-muted">No work uploaded yet. Use the form to upload assignments.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

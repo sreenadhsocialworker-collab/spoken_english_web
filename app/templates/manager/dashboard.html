@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Manager Dashboard{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Manager Dashboard</h1>
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="card stat-card"><div class="card-body"><div class="text-muted small">Teachers</div><div class="display-6">{{ teacher_count }}</div></div></div></div>
+  <div class="col-md-3"><div class="card stat-card"><div class="card-body"><div class="text-muted small">Students</div><div class="display-6">{{ student_count }}</div></div></div></div>
+  <div class="col-md-3"><div class="card stat-card"><div class="card-body"><div class="text-muted small">Classes</div><div class="display-6">{{ class_count }}</div></div></div></div>
+  <div class="col-md-3"><div class="card stat-card"><div class="card-body"><div class="text-muted small">Present today</div><div class="display-6">{{ present_today }}</div></div></div></div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><a href="{{ url_for('manager.teachers') }}" class="btn btn-outline-primary w-100 py-3">Manage teachers</a></div>
+  <div class="col-md-4"><a href="{{ url_for('manager.classes') }}" class="btn btn-outline-primary w-100 py-3">Classes & assign</a></div>
+  <div class="col-md-4"><a href="{{ url_for('manager.view_attendance') }}" class="btn btn-outline-primary w-100 py-3">View / download attendance</a></div>
+</div>
+
+<h2 class="h5">Recent classes</h2>
+<ul class="list-group">
+  {% for c in classes %}
+  <li class="list-group-item d-flex justify-content-between">
+    <span>{{ c.name }} <span class="text-muted small">— {{ c.teacher.name }}</span></span>
+    <a href="{{ url_for('manager.assign_class', class_id=c.id) }}" class="btn btn-sm btn-outline-secondary">Assign</a>
+  </li>
+  {% else %}
+  <li class="list-group-item text-muted">No classes yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

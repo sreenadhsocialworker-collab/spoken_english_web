@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Teachers{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between mb-4">
+  <h1 class="h3 mb-0">Teachers</h1>
+  <a href="{{ url_for('manager.add_teacher') }}" class="btn btn-primary">Add teacher</a>
+</div>
+<div class="table-responsive">
+  <table class="table table-hover bg-white rounded shadow-sm">
+    <thead class="table-light">
+      <tr><th>Name</th><th>Email</th><th>Phone</th><th>Classes assigned</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for t in teachers %}
+      <tr>
+        <td>{{ t.name }}</td>
+        <td>{{ t.email }}</td>
+        <td>{{ t.phone or '—' }}</td>
+        <td>
+          {% for c in t.classes_taught %}
+          <span class="badge bg-light text-dark border me-1">{{ c.name }}</span>
+          {% else %}<span class="text-muted">None</span>{% endfor %}
+        </td>
+        <td>
+          <form method="post" action="{{ url_for('manager.delete_teacher', teacher_id=t.id) }}" class="d-flex gap-2 align-items-center"
+                onsubmit="return confirm('Delete {{ t.name }}?');">
+            {% if t.classes_taught %}
+            <select name="reassign_teacher_id" class="form-select form-select-sm" style="max-width:180px" required>
+              <option value="">Reassign classes to…</option>
+              {% for other in teachers %}
+              {% if other.id != t.id %}
+              <option value="{{ other.id }}">{{ other.name }}</option>
+              {% endif %}
+              {% endfor %}
+            </select>
+            {% endif %}
+            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

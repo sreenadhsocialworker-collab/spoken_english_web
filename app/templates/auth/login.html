@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        <h1 class="h4 mb-1">Welcome back</h1>
+        <p class="text-muted mb-4">Teacher, student & manager portal</p>
+        <form method="post">
+          <div class="mb-3">
+            <label class="form-label" for="email">Email</label>
+            <input type="email" class="form-control" id="email" name="email" required autofocus>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="password">Password</label>
+            <input type="password" class="form-control" id="password" name="password" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Sign in</button>
+        </form>
+        <hr class="my-4">
+        <p class="small text-muted mb-1"><strong>Manager:</strong> manager@school.com / manager123</p>
+        <p class="small text-muted mb-1"><strong>Teacher:</strong> teacher@school.com / teacher123</p>
+        <p class="small text-muted mb-0"><strong>Student:</strong> ravi@student.com / student123</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

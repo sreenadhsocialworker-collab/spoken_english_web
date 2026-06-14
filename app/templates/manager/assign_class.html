@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Assign Class{% endblock %}
+{% block content %}
+<a href="{{ url_for('manager.classes') }}" class="small">&larr; Back to classes</a>
+<h1 class="h3 mt-2 mb-4">Assign class: {{ class_room.name }}</h1>
+
+<div class="row g-4 mb-4">
+  <div class="col-md-6">
+    <div class="card border-primary">
+      <div class="card-header bg-primary text-white">Assign teacher to class</div>
+      <div class="card-body">
+        <form method="post">
+          <input type="hidden" name="action" value="teacher">
+          <label class="form-label">Teacher</label>
+          <select name="teacher_id" class="form-select mb-3" required>
+            {% for t in teachers %}
+            <option value="{{ t.id }}" {% if t.id == class_room.teacher_id %}selected{% endif %}>{{ t.name }}</option>
+            {% endfor %}
+          </select>
+          <button class="btn btn-primary">Save teacher assignment</button>
+        </form>
+        <p class="small text-muted mt-2 mb-0">Current: <strong>{{ class_room.teacher.name }}</strong></p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header">Assign student to class</div>
+      <div class="card-body">
+        {% if available_students %}
+        <form method="post">
+          <input type="hidden" name="action" value="enroll">
+          <select name="student_id" class="form-select mb-3" required>
+            {% for s in available_students %}
+            <option value="{{ s.id }}">{{ s.name }}</option>
+            {% endfor %}
+          </select>
+          <button class="btn btn-primary">Enroll student</button>
+        </form>
+        {% else %}
+        <p class="text-muted mb-0">All students are already enrolled, or no students exist.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">Enrolled students</div>
+  <ul class="list-group list-group-flush">
+    {% for en in enrollments %}
+    <li class="list-group-item d-flex justify-content-between">
+      {{ en.student.name }} ({{ en.student.email }})
+      <form method="post">
+        <input type="hidden" name="action" value="unenroll">
+        <input type="hidden" name="student_id" value="{{ en.student_id }}">
+        <button class="btn btn-sm btn-outline-danger">Remove</button>
+      </form>
+    </li>
+    {% else %}
+    <li class="list-group-item text-muted">No students enrolled.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

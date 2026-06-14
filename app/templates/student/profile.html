@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">My Profile</h1>
+<div class="card col-md-6">
+  <ul class="list-group list-group-flush">
+    <li class="list-group-item"><strong>Name:</strong> {{ student.name }}</li>
+    <li class="list-group-item"><strong>Email:</strong> {{ student.email }}</li>
+    <li class="list-group-item"><strong>Phone:</strong> {{ student.phone or '—' }}</li>
+    <li class="list-group-item"><strong>Parent:</strong> {{ student.parent_name or '—' }}</li>
+    <li class="list-group-item"><strong>Parent phone:</strong> {{ student.parent_phone or '—' }}</li>
+    <li class="list-group-item"><strong>Address:</strong> {{ student.address or '—' }}</li>
+  </ul>
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Mark Attendance{% endblock %}
+{% block content %}
+<h1 class="h3 mb-1">Mark Attendance</h1>
+<p class="text-muted mb-4">{{ class_room.name }}</p>
+
+<form method="get" class="row g-2 align-items-end mb-4">
+  <div class="col-auto">
+    <label class="form-label">Date</label>
+    <input type="date" name="date" class="form-control" value="{{ attendance_date }}">
+  </div>
+  <div class="col-auto">
+    <button type="submit" class="btn btn-outline-secondary">Load</button>
+  </div>
+</form>
+
+{% if enrollments %}
+<form method="post">
+  <input type="hidden" name="date" value="{{ attendance_date }}">
+  <div class="table-responsive">
+    <table class="table table-bordered bg-white">
+      <thead class="table-light">
+        <tr>
+          <th>Student</th>
+          <th>Present</th>
+          <th>Late</th>
+          <th>Absent</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for en in enrollments %}
+        {% set rec = existing.get((en.student_id, selected_date)) %}
+        {% set status = rec.status if rec else 'present' %}
+        <tr>
+          <td>{{ en.student.name }}</td>
+          <td class="text-center"><input type="radio" name="status_{{ en.student_id }}" value="present" {% if status == 'present' %}checked{% endif %}></td>
+          <td class="text-center"><input type="radio" name="status_{{ en.student_id }}" value="late" {% if status == 'late' %}checked{% endif %}></td>
+          <td class="text-center"><input type="radio" name="status_{{ en.student_id }}" value="absent" {% if status == 'absent' %}checked{% endif %}></td>
+          <td><input type="text" name="notes_{{ en.student_id }}" class="form-control form-control-sm" value="{{ rec.notes if rec else '' }}"></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <button type="submit" class="btn btn-primary">Save attendance</button>
+  <a href="{{ url_for('teacher.dashboard') }}" class="btn btn-link">Back</a>
+</form>
+{% else %}
+<div class="alert alert-warning">No students enrolled in this class. <a href="{{ url_for('teacher.add_student') }}">Add students</a>.</div>
+{% endif %}
+{% endblock %}
